@@ -347,8 +347,8 @@ function SharePanel({ groups, noun, slug }) {
 
   return (
     <motion.div initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} className="bw-share-grid">
-      <div className="bw-share-wide" style={{ minWidth: 0 }}>{item('wide', wideRef, '1200×627', 'LinkedIn post / link preview')}</div>
-      <div className="bw-share-square">{item('square', squareRef, '1080×1080', 'LinkedIn / Instagram square')}</div>
+      <div className="bw-share-wide" style={{ minWidth: 0 }}>{item('wide', wideRef, '2400×1254 HD', 'LinkedIn post / link preview')}</div>
+      <div className="bw-share-square">{item('square', squareRef, '2160×2160 HD', 'LinkedIn / Instagram square')}</div>
       <p role="status" aria-live="polite" style={{ color: '#ff8a8a', minHeight: '1.2em', margin: 0 }}>{error}</p>
     </motion.div>
   );

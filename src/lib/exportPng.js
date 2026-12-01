@@ -90,9 +90,11 @@ function triggerDownload(dataUrl, filename) {
   a.remove();
 }
 
-// html-to-image options. pixelRatio defaults to 1 so the downloaded file is
-// exactly width x height pixels (the advertised 1200x627 / 1080x1080).
-function buildToPngOptions({ width, height, pixelRatio = 1 }) {
+// html-to-image options. pixelRatio defaults to 2 so the downloaded file is
+// high-definition: 2x the card's CSS size (2400x1254 / 2160x2160). The aspect
+// ratio is unchanged, so LinkedIn and Instagram still crop it the same way.
+const EXPORT_PIXEL_RATIO = 2;
+function buildToPngOptions({ width, height, pixelRatio = EXPORT_PIXEL_RATIO }) {
   return {
     width,
     height,
@@ -122,7 +124,7 @@ async function renderWithWarmup(render, warmups = 1) {
 
 // Renders `node` off-screen (on a clone, so the visible card is never mutated)
 // and resolves to a PNG data URL of width x height CSS pixels times pixelRatio.
-async function renderCardDataUrl(node, { width, height, pixelRatio = 1, loader = defaultLoader } = {}) {
+async function renderCardDataUrl(node, { width, height, pixelRatio = EXPORT_PIXEL_RATIO, loader = defaultLoader } = {}) {
   const { toPng } = await import('html-to-image');
 
   const host = document.createElement('div');
@@ -149,7 +151,7 @@ async function renderCardDataUrl(node, { width, height, pixelRatio = 1, loader =
 }
 
 // Exports `node` as a PNG of width x height CSS pixels times pixelRatio
-// (default 1) and triggers a download.
+// (default 2) and triggers a download.
 async function exportCardPng(node, { filename = 'badges.png', ...opts } = {}) {
   const dataUrl = await renderCardDataUrl(node, opts);
   triggerDownload(dataUrl, filename);

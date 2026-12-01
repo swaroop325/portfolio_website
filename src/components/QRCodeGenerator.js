@@ -45,9 +45,12 @@ END:VCARD`;
     const img = new Image();
 
     img.onload = () => {
-      canvas.width = img.width;
-      canvas.height = img.height;
-      ctx.drawImage(img, 0, 0);
+      // The SVG is 256px on screen; export at 1024px so it stays sharp in print and on large screens.
+      const out = 1024;
+      canvas.width = out;
+      canvas.height = out;
+      ctx.imageSmoothingEnabled = false;
+      ctx.drawImage(img, 0, 0, out, out);
       const pngFile = canvas.toDataURL('image/png');
 
       const downloadLink = document.createElement('a');
