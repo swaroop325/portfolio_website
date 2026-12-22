@@ -1,6 +1,8 @@
 import React, { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { motion, useInView } from 'framer-motion';
 import BadgeShareCard, { CARD_SIZES, accentFor } from './BadgeShareCard';
+import CertShareCard from './CertShareCard';
+import BadgeArt3D, { tiltHandlers, BADGE_3D_CSS } from './BadgeArt3D';
 import GoldenJacketWall from './GoldenJacketWall';
 import { groupBadges } from '../lib/badges';
 import { buildJacket } from '../lib/goldenJacket';
@@ -51,7 +53,7 @@ function BadgeDates({ badge, color, size = '.72rem' }) {
 const dataDate = (list) =>
   new Date(list.reduce((max, b) => (b.issuedAt && b.issuedAt > max ? b.issuedAt : max), '1970-01-01'));
 
-const CSS = `
+const CSS = `${BADGE_3D_CSS}
 .bw-tile { position: relative; display: flex; flex-direction: column; align-items: center; gap: .6rem;
   padding: 1.1rem .8rem 1rem; border-radius: 16px; text-decoration: none; color: inherit;
   background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.08);
@@ -61,8 +63,10 @@ const CSS = `
 .bw-btn:focus:not(:focus-visible) { outline: none; }
 .bw-stage { position: relative; display: flex; align-items: center; justify-content: center; }
 @media (prefers-reduced-motion: no-preference) {
-  .bw-tilt { transform: perspective(700px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
-    transition: transform .12s ease-out, border-color .2s, background .2s; }
+  .bw-tilt { --b3-tilt: 24; transform-style: preserve-3d;
+    transform: perspective(700px) rotateX(calc(var(--ty, 0) * -16deg)) rotateY(calc(var(--tx, 0) * 16deg));
+    transition: transform .15s ease-out, border-color .2s, background .2s; }
+  .bw-tilt .bw-stage { transform-style: preserve-3d; }
 }
 .bw-btn { cursor: pointer; font: inherit; font-size: .9rem; font-weight: 600; border-radius: 999px;
   padding: .65rem 1.2rem; border: 1px solid rgba(0,212,255,0.5); color: #fff; background: rgba(0,212,255,0.08);
@@ -75,7 +79,7 @@ const CSS = `
 .bw-share-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 2.5rem; margin-bottom: 3rem; }
 .bw-share-item { min-width: 0; display: flex; flex-direction: column; gap: 1rem; align-items: flex-start; }
 .bw-share-square { max-width: 560px; width: 100%; min-width: 0; }
-@media (max-width: 699px) { .bw-share-square { order: -1; } }
+@media (max-width: 699px) { .bw-share-wide { order: 1; } }
 `;
 
 function BadgeImage({ badge, size }) {
@@ -115,25 +119,9 @@ function BadgeImage({ badge, size }) {
   );
 }
 
-// The original artwork is always what is on screen; hover only tilts the tile.
+// The original artwork is always what is on screen; hover tilts the tile and
+// lifts the badge off it.
 function BadgeTile({ badge, accent, size = 110, featured = false }) {
-  const ref = useRef(null);
-
-  const onMove = (e) => {
-    if (e.pointerType !== 'mouse' || !ref.current) return;
-    const r = ref.current.getBoundingClientRect();
-    const x = (e.clientX - r.left) / r.width - 0.5;
-    const y = (e.clientY - r.top) / r.height - 0.5;
-    ref.current.style.setProperty('--rx', `${(-y * 14).toFixed(2)}deg`);
-    ref.current.style.setProperty('--ry', `${(x * 14).toFixed(2)}deg`);
-  };
-  const onLeave = () => {
-    if (ref.current) {
-      ref.current.style.setProperty('--rx', '0deg');
-      ref.current.style.setProperty('--ry', '0deg');
-    }
-  };
-
   // Hand-set badges without a public page (url: null) render as plain,
   // non-focusable tiles: no empty href, name comes from the visible text.
   const linkProps = badge.url
@@ -147,15 +135,15 @@ function BadgeTile({ badge, accent, size = 110, featured = false }) {
   const Tag = badge.url ? 'a' : 'div';
   return (
     <Tag
-      ref={ref}
       {...linkProps}
-      className="bw-tile bw-tilt"
+      {...tiltHandlers}
+      className="bw-tile bw-tilt b3-surface"
       style={{ '--accent': accent, ...(featured && { padding: '1.4rem 1rem 1.2rem' }) }}
-      onPointerMove={onMove}
-      onPointerLeave={onLeave}
     >
       <div className="bw-stage" style={{ width: size, height: size }}>
-        <BadgeImage badge={badge} size={size} />
+        <BadgeArt3D image={badge.image}>
+          <BadgeImage badge={badge} size={size} />
+        </BadgeArt3D>
       </div>
       <div style={{ fontSize: featured ? '.95rem' : '.82rem', fontWeight: 600, textAlign: 'center', lineHeight: 1.3, color: '#fff' }}>{badge.name}</div>
       <BadgeDates badge={badge} color="rgba(255,255,255,0.6)" />
@@ -193,7 +181,12 @@ function ScaledPreview({ size, children }) {
   );
 }
 
-function SharePanel({ groups, noun, slug }) {
+function SharePanel({ groups, noun: groupNoun, slug: groupSlug, jacket }) {
+  // The certifications card is offered wherever the Golden Jacket wall is shown.
+  const [kind, setKind] = useState('certs');
+  const certs = Boolean(jacket) && kind === 'certs';
+  const noun = certs ? 'AWS certifications' : groupNoun;
+  const slug = certs ? 'aws-certifications' : groupSlug;
   const wideRef = useRef(null);
   const squareRef = useRef(null);
   const [busy, setBusy] = useState(null);
@@ -257,7 +250,7 @@ function SharePanel({ groups, noun, slug }) {
   const item = (size, ref, label, note) => (
     <div className="bw-share-item">
       <ScaledPreview size={size}>
-        <BadgeShareCard ref={ref} size={size} groups={groups} noun={noun} />
+        {certs ? <CertShareCard ref={ref} size={size} jacket={jacket} /> : <BadgeShareCard ref={ref} size={size} groups={groups} noun={noun} />}
       </ScaledPreview>
       <div style={{ display: 'flex', alignItems: 'center', gap: '.75rem 1rem', flexWrap: 'wrap', maxWidth: '100%' }}>
         <button
@@ -287,6 +280,14 @@ function SharePanel({ groups, noun, slug }) {
 
   return (
     <motion.div initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} className="bw-share-grid">
+      {jacket && (
+        <Chips
+          label="Choose a share card"
+          options={[['certs', `${jacket.earned} AWS certifications`], ['all', `All ${groups.reduce((n, g) => n + g.badges.length, 0)} ${groupNoun}`]]}
+          value={kind}
+          onChange={setKind}
+        />
+      )}
       <div className="bw-share-wide" style={{ minWidth: 0 }}>{item('wide', wideRef, '2400×1254 HD', 'LinkedIn post / link preview')}</div>
       <div className="bw-share-square">{item('square', squareRef, '2160×2160 HD', 'LinkedIn / Instagram square')}</div>
       <p role="status" aria-live="polite" style={{ color: '#ff8a8a', minHeight: '1.2em', margin: 0 }}>{error}</p>
@@ -417,7 +418,7 @@ export default function BadgeWall({ badges = badgesData, extraBadges = EXTRA_BAD
             </button>
           </div>
         ) : shareMode ? (
-          <SharePanel groups={groups} noun={noun} slug={slug} />
+          <SharePanel groups={groups} noun={noun} slug={slug} jacket={showJacket && jacket.earned > 0 ? jacket : null} />
         ) : (
           <>
             {showJacket && <GoldenJacketWall jacket={jacket} fmtDate={fmtDate} />}

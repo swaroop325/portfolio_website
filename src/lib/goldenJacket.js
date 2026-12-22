@@ -41,6 +41,57 @@ const TIERS = [
   },
 ];
 
+// Where each certification sits in the wall's honeycomb. Neighbouring rows must
+// differ by an odd number so the hexagons interlock.
+const HONEYCOMB = [
+  ['AWS Certified Solutions Architect - Professional', 'AWS Certified Generative AI Developer - Professional', 'AWS Certified DevOps Engineer - Professional'],
+  ['AWS Certified Security - Specialty', 'AWS Certified Solutions Architect - Associate', 'AWS Certified Developer - Associate', 'AWS Certified Advanced Networking - Specialty'],
+  ['AWS Certified CloudOps Engineer - Associate', 'AWS Certified Machine Learning Engineer - Associate', 'AWS Certified Data Engineer - Associate'],
+  ['AWS Certified AI Practitioner', 'AWS Certified Cloud Practitioner'],
+  ['AWS Certified AI Business Strategist'],
+];
+
+// Artwork geometry, as a share of the square badge image.
+const HEX_W = 0.844;
+const HEX_H = 0.974;
+
+// Row lengths that make a compact shape for n badges; otherwise rows of 4 and 3.
+const SHAPES = { 10: [3, 4, 3], 11: [4, 3, 4], 12: [3, 4, 5], 13: [3, 4, 3, 2, 1] };
+
+/** Splits a flat list (highest tier first) into honeycomb rows. */
+function honeycombRows(list) {
+  const rows = [];
+  let i = 0;
+  const shape = SHAPES[list.length] || [];
+  while (i < list.length) {
+    const n = shape[rows.length] || (rows.length % 2 ? 3 : 4);
+    rows.push(list.slice(i, i + n));
+    i += n;
+  }
+  return rows;
+}
+
+/**
+ * honeycombLayout(rowLengths, gap) -> {width, height, cells: [{row, col, x, y}]}
+ * in units of one badge image; x and y are the image's top-left corner. `gap` is
+ * the space between hexagons. Rows are centred, then nudged onto the lattice.
+ */
+function honeycombLayout(rowLengths, gap = 0.03) {
+  const dx = HEX_W + gap;
+  const dy = HEX_H * 0.75 + gap * 0.87;
+  const max = Math.max(...rowLengths);
+  const cells = [];
+  rowLengths.forEach((n, row) => {
+    let start = (max - n) / 2;
+    const half = Math.abs(start % 1) === 0.5;
+    const wantHalf = Boolean((row + (Math.abs(((max - rowLengths[0]) / 2) % 1) === 0.5 ? 1 : 0)) % 2);
+    if (half !== wantHalf) start -= 0.5;
+    if (start < 0) start += 1;
+    for (let col = 0; col < n; col += 1) cells.push({ row, col, x: (start + col) * dx, y: row * dy });
+  });
+  return { width: Math.max(...cells.map((c) => c.x)) + 1, height: (rowLengths.length - 1) * dy + 1, cells };
+}
+
 // Credly mixes hyphens and en dashes in names. Whole-name match, so
 // "... Early Adopter" never fills the certification's slot.
 const key = (s) => String(s || '').replace(/[\u2010-\u2015]/g, '-').replace(/\s+/g, ' ').trim().toLowerCase();
@@ -55,8 +106,9 @@ function buildJacket(badges, now = new Date()) {
     title: tier.title,
     slots: tier.certs.map((c) => ({ ...c, badge: live.get(key(c.name)) || null })),
   }));
-  const slots = tiers.flatMap((tier) => tier.slots);
-  return { tiers, total: slots.length, earned: slots.filter((s) => s.badge).length };
+  const slots = tiers.flatMap((tier) => tier.slots.map((s) => ({ ...s, tier: tier.title })));
+  const rows = HONEYCOMB.map((names) => names.map((n) => slots.find((s) => s.name === n)));
+  return { tiers, rows, total: slots.length, earned: slots.filter((s) => s.badge).length };
 }
 
-module.exports = { buildJacket };
+module.exports = { buildJacket, honeycombRows, honeycombLayout };

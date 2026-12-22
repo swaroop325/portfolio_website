@@ -1,6 +1,6 @@
 const test = require('node:test');
 const assert = require('node:assert');
-const { buildJacket } = require('../goldenJacket');
+const { buildJacket, honeycombRows, honeycombLayout } = require('../goldenJacket');
 
 const NOW = new Date('2026-12-22T00:00:00Z');
 const b = (name, expiresAt = null) => ({ id: name, name, expiresAt });
@@ -25,4 +25,21 @@ test('expired badges and Early Adopter variants do not fill a slot', () => {
   ], NOW);
   assert.strictEqual(j.earned, 0);
   assert.strictEqual(slot(j, 'AWS Certified AI Practitioner').badge, null);
+});
+
+test('the honeycomb holds every certification exactly once', () => {
+  const j = buildJacket([], NOW);
+  const all = j.tiers.flatMap((t) => t.slots).map((s) => s.name).sort();
+  assert.deepStrictEqual(j.rows.flat().map((s) => s.name).sort(), all);
+});
+
+test('honeycomb rows always interlock and never overlap', () => {
+  for (let n = 1; n <= 20; n += 1) {
+    const rows = honeycombRows(Array.from({ length: n }, (_, i) => i));
+    assert.strictEqual(rows.flat().length, n);
+    const { cells } = honeycombLayout(rows.map((r) => r.length), 0);
+    const starts = rows.map((_, r) => cells.find((c) => c.row === r).x / 0.844);
+    starts.slice(1).forEach((x, i) => assert.ok(Math.abs((Math.abs(x - starts[i]) % 1) - 0.5) < 1e-9, `n=${n}`));
+    assert.ok(cells.every((c) => c.x >= -1e-9));
+  }
 });
