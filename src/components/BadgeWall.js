@@ -437,7 +437,11 @@ export default function BadgeWall({ badges = badgesData, extraBadges = EXTRA_BAD
             {count === 0
               ? ''
               : offCredly.length > 0
-              ? `: ${count - offCredly.length} verified on Credly, plus ${offCredly.map((b) => b.name).join(', ')}`
+              ? `: ${count - offCredly.length} verified on Credly${(() => {
+                  const acc = offCredly.filter((b) => b.source === 'accredible').length;
+                  const names = offCredly.filter((b) => b.source !== 'accredible').map((b) => b.name);
+                  return `${acc ? `, ${acc} on Accredible` : ''}${names.length ? `, plus ${names.join(' and ')}` : ''}`;
+                })()}`
               : ', verified on Credly'}
           </p>
           <div style={{ marginTop: '1.5rem', display: 'grid', gap: '.75rem' }}>

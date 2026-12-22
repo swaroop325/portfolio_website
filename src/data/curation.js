@@ -2,7 +2,7 @@
 const curation = {
   pinned: ['llmonaws', 'spammerLLM', 'SandraCore',  'S.U.N.D.A.Y', 'cv-processor', 'mac-llm-inference', 'myComfy', 'control-tower-setup'],
   // Own profile repo and this site are not portfolio work.
-  deny: ['cloudbox', 'swaroop325', 'portfolio_website'],
+  deny: ['cloudbox', 'hello-aws', 'swaroop325', 'portfolio_website'],
   // Descriptions written from each repo's README / file listing, fetched 2026-11-19.
   // cloudbox has only a template README; its description is inferred from
   // schema.json (infrastructure config form schema) and a Toolpad/rjsf Vite app.

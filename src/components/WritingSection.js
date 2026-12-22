@@ -92,7 +92,7 @@ export default function WritingSection({ posts = postsData, linkedin = linkedinD
           <h2 id="writing-heading" className="sx-title">
             Writing
           </h2>
-          <p className="sx-lede">Notes from building on AWS, GenAI and DevOps, published on Medium and dev.to.</p>
+          <p className="sx-lede">Notes from building on AWS, GenAI and DevOps, published on Medium, dev.to and AWS Builder Center.</p>
         </motion.header>
 
         {filters.length > 2 && (
