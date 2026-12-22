@@ -6,21 +6,23 @@ const g = (title, n) => ({ title, badges: Array.from({ length: n }, (_, i) => ({
 const groups = [
   g('AWS Professional & Specialty', 2),
   g('AWS Associate', 3),
-  g('AWS Foundational & Training', 4),
+  g('AWS Foundational', 2),
+  g('AWS Training', 4),
   g('Microsoft', 1),
   g('Other', 1),
 ];
 const titles = (gs) => gs.map((x) => x.title);
 
-test('aws keeps exactly the three AWS groups', () => {
+test('aws keeps exactly the four AWS groups', () => {
   assert.deepStrictEqual(titles(filterGroups(groups, { vendor: 'aws' })), [
-    'AWS Professional & Specialty', 'AWS Associate', 'AWS Foundational & Training',
+    'AWS Professional & Specialty', 'AWS Associate', 'AWS Foundational', 'AWS Training',
   ]);
 });
 test('aws + level narrows to one group', () => {
   assert.deepStrictEqual(titles(filterGroups(groups, { vendor: 'aws', level: 'professional' })), ['AWS Professional & Specialty']);
   assert.deepStrictEqual(titles(filterGroups(groups, { vendor: 'aws', level: 'associate' })), ['AWS Associate']);
-  assert.deepStrictEqual(titles(filterGroups(groups, { vendor: 'aws', level: 'foundational' })), ['AWS Foundational & Training']);
+  assert.deepStrictEqual(titles(filterGroups(groups, { vendor: 'aws', level: 'foundational' })), ['AWS Foundational']);
+  assert.deepStrictEqual(titles(filterGroups(groups, { vendor: 'aws', level: 'training' })), ['AWS Training']);
 });
 test('level is ignored unless vendor is aws', () => {
   assert.deepStrictEqual(titles(filterGroups(groups, { vendor: 'microsoft', level: 'associate' })), ['Microsoft']);
@@ -32,7 +34,7 @@ test('all and unknown vendor return everything', () => {
   assert.deepStrictEqual(filterGroups(groups), groups);
 });
 test('unknown level on aws means all AWS', () => {
-  assert.strictEqual(filterGroups(groups, { vendor: 'aws', level: 'zzz' }).length, 3);
+  assert.strictEqual(filterGroups(groups, { vendor: 'aws', level: 'zzz' }).length, 4);
 });
 test('parseFilter', () => {
   assert.deepStrictEqual(parseFilter('#badges?filter=aws'), { vendor: 'aws', level: 'all' });

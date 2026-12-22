@@ -24,14 +24,14 @@ test('classifies by issuer and name patterns', () => {
     b('Professional Scrum Master I', 'Scrum.org'),
   ], NOW);
   assert.deepStrictEqual(groups.map((g) => g.title), [
-    'AWS Professional & Specialty', 'AWS Associate', 'AWS Foundational & Training', 'Microsoft', 'Other',
+    'AWS Professional & Specialty', 'AWS Associate', 'AWS Foundational', 'AWS Training', 'Microsoft', 'Other',
   ]);
   assert.strictEqual(titleOf(groups, 'AWS Certified Solutions Architect – Professional'), 'AWS Professional & Specialty');
   assert.strictEqual(titleOf(groups, 'AWS Certified Advanced Networking – Specialty'), 'AWS Professional & Specialty');
   assert.strictEqual(titleOf(groups, 'AWS Certified Developer – Associate'), 'AWS Associate');
-  assert.strictEqual(titleOf(groups, 'AWS Certified Cloud Practitioner'), 'AWS Foundational & Training');
-  assert.strictEqual(titleOf(groups, 'AWS Agentic AI Demonstrated'), 'AWS Foundational & Training');
-  assert.strictEqual(titleOf(groups, 'AWS Knowledge: Cloud Essentials - Training Badge'), 'AWS Foundational & Training');
+  assert.strictEqual(titleOf(groups, 'AWS Certified Cloud Practitioner'), 'AWS Foundational');
+  assert.strictEqual(titleOf(groups, 'AWS Agentic AI Demonstrated'), 'AWS Training');
+  assert.strictEqual(titleOf(groups, 'AWS Knowledge: Cloud Essentials - Training Badge'), 'AWS Training');
   assert.strictEqual(titleOf(groups, 'KCNA: Kubernetes and Cloud Native Associate'), 'Other');
   assert.strictEqual(titleOf(groups, 'Professional Scrum Master I'), 'Other');
 });
@@ -70,7 +70,7 @@ test('real generated badges group sensibly', () => {
   const now = new Date();
   const groups = groupBadges(badges, now);
   const titles = groups.map((g) => g.title);
-  const order = ['AWS Professional & Specialty', 'AWS Associate', 'AWS Foundational & Training', 'Microsoft', 'Other'];
+  const order = ['AWS Professional & Specialty', 'AWS Associate', 'AWS Foundational', 'AWS Training', 'Microsoft', 'Other'];
   assert.deepStrictEqual(titles, order.filter((t) => titles.includes(t)));
   assert.ok(titles.includes('AWS Professional & Specialty'));
   const live = badges.filter((x) => !x.expiresAt || new Date(x.expiresAt) > now);

@@ -2,7 +2,8 @@ const VENDORS = ['all', 'aws', 'microsoft', 'other'];
 const LEVELS = {
   professional: 'AWS Professional & Specialty',
   associate: 'AWS Associate',
-  foundational: 'AWS Foundational & Training',
+  foundational: 'AWS Foundational',
+  training: 'AWS Training',
 };
 const ALL = { vendor: 'all', level: 'all' };
 

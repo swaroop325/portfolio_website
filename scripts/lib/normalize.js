@@ -45,7 +45,8 @@ function normalizeBadges(credlyJson) {
       issuedAt: b.issued_at_date || toIsoDate(b.issued_at),
       expiresAt: b.expires_at_date || null,
       image: safeUrl(b.image_url || tpl.image_url),
-      url: safeUrl(tpl.url) || `https://www.credly.com/badges/${b.id}`,
+      // The issued badge page names the holder; tpl.url is only the generic template.
+      url: `https://www.credly.com/badges/${b.id}`,
     };
   });
 }

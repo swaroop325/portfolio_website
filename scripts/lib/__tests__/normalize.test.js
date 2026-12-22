@@ -18,6 +18,7 @@ test('normalizeBadges maps the Credly fixture', () => {
   assert.strictEqual(badges[0].issuer, 'Amazon Web Services Training and Certification');
   assert.ok(badges[0].image.startsWith('https://'));
   assert.ok(badges[0].url.startsWith('https://'));
+  assert.ok(badges.every((b) => b.url === `https://www.credly.com/badges/${b.id}`));
   assert.ok(badges[0].id);
 });
 

@@ -11,7 +11,8 @@ export const CARD_SIZES = {
 export const GROUP_ACCENTS = {
   'AWS Professional & Specialty': '#ffb547',
   'AWS Associate': '#00d4ff',
-  'AWS Foundational & Training': '#00ff88',
+  'AWS Foundational': '#00ff88',
+  'AWS Training': '#7cf2c4',
   Microsoft: '#9d8cff',
   Other: '#ff6b9a',
 };

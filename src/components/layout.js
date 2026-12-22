@@ -2,8 +2,11 @@ import React from 'react'
 import PropTypes from 'prop-types'
 import Helmet from 'react-helmet'
 import { StaticQuery, graphql } from 'gatsby'
-import ProfileImage from '../images/profile.png'
 import Depth3D from './Depth3D'
+
+// Link-preview image (static/og-image.png, 1200x630). Crawlers need an absolute URL.
+const OG_IMAGE = 'https://swaroop325.web.app/og-image.png'
+const OG_ALT = 'Swaroop A.S, AI/ML Architect at Ingram Micro, Singapore'
 
 const Layout = ({ children }) => {
   return (
@@ -30,13 +33,17 @@ const Layout = ({ children }) => {
               { name: 'twitter:creator', content: '@swaroop26390917' },
               { name: 'twitter:title', content: 'Swaroop A.S - AI/ML Architect @ Ingram Micro' },
               { name: 'twitter:description', content: data.site.siteMetadata.description },
-              { name: 'twitter:image', content: ProfileImage },
+              { name: 'twitter:image', content: OG_IMAGE },
+              { name: 'twitter:image:alt', content: OG_ALT },
 
               { property: 'og:title', content: 'Swaroop A.S - AI/ML Architect @ Ingram Micro' },
               { property: 'og:type', content: 'website' },
               { property: 'og:url', content: 'https://swaroop325.web.app/' },
               { property: 'og:description', content: data.site.siteMetadata.description },
-              { property: 'og:image', content: ProfileImage },
+              { property: 'og:image', content: OG_IMAGE },
+              { property: 'og:image:width', content: '1200' },
+              { property: 'og:image:height', content: '630' },
+              { property: 'og:image:alt', content: OG_ALT },
               { property: 'og:site_name', content: 'Swaroop A.S Portfolio' },
             ]}
           >

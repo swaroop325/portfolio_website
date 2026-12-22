@@ -1,7 +1,8 @@
 const GROUP_TITLES = [
   'AWS Professional & Specialty',
   'AWS Associate',
-  'AWS Foundational & Training',
+  'AWS Foundational',
+  'AWS Training',
   'Microsoft',
   'Other',
 ];
@@ -15,8 +16,10 @@ function classify(b) {
   if (isAws(b)) {
     if (/Professional|Specialty/.test(name)) return 'AWS Professional & Specialty';
     if (/Associate/.test(name)) return 'AWS Associate';
-    // Practitioner, Training Badge, Demonstrated, Knowledge and any other AWS badge
-    return 'AWS Foundational & Training';
+    // Foundational is only the two Practitioner certifications; every other AWS
+    // badge (Training Badge, Demonstrated, Knowledge, Early Adopter, ...) is Training.
+    if (/^AWS Certified (Cloud|AI) Practitioner$/i.test(name.trim())) return 'AWS Foundational';
+    return 'AWS Training';
   }
   if (/Microsoft/i.test(b.issuer || '')) return 'Microsoft';
   return 'Other';
