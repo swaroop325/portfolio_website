@@ -1,6 +1,6 @@
 // Hand-curated inputs for the portfolio. CommonJS so node:test can load it.
 const curation = {
-  pinned: ['llmonaws', 'spammerLLM', 'SandraCore',  'S.U.N.D.A.Y', 'cv-processor', 'mac-llm-inference'],
+  pinned: ['llmonaws', 'spammerLLM', 'SandraCore',  'S.U.N.D.A.Y', 'cv-processor', 'mac-llm-inference', 'myComfy', 'control-tower-setup'],
   // Own profile repo and this site are not portfolio work.
   deny: ['cloudbox', 'swaroop325', 'portfolio_website'],
   // Descriptions written from each repo's README / file listing, fetched 2026-11-19.
@@ -12,6 +12,8 @@ const curation = {
     SandraCore: { description: 'Personal AI assistant on AWS Bedrock: multi-channel, semantic memory, multi-agent, TTS/STT (TypeScript).' },
     'S.U.N.D.A.Y': { description: 'Local-first, voice-first agentic assistant for macOS using MLX-Whisper, Ollama and Kokoro TTS.' },
     'cv-processor': { description: 'FastAPI backend that parses CVs and matches them to job descriptions via pgvector similarity search.' },
+    myComfy: { description: 'Faceless video maker on AWS: ComfyUI-based video generation pipeline.' },
+    'control-tower-setup': { description: 'CloudFormation kit for setting up AWS Control Tower.' },
     'mac-llm-inference': { description: 'OpenAI-compatible LLM inference server on Apple Silicon (MLX, FastAPI) with caching and Prometheus metrics.' },
   },
 };
@@ -43,7 +45,11 @@ const awsNewVoicesBadge = {
   hideDate: true,
 };
 
+// Accredible (credential.net) wallet, listed by hand: its public API is request-signed,
+// so it cannot be fetched at build time. Add new credentials to src/data/accredible.json.
+const accredibleBadges = require('./accredible.json');
+
 // Badges that exist outside Credly.
 const handSetBadges = [communityBuilderBadge, awsNewVoicesBadge];
 
-module.exports = { curation, communityBuilderBadge, awsNewVoicesBadge, handSetBadges };
+module.exports = { curation, communityBuilderBadge, awsNewVoicesBadge, handSetBadges, accredibleBadges };

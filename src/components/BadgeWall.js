@@ -7,7 +7,7 @@ import { filterGroups, parseFilter, serializeFilter, filterNoun } from '../lib/b
 import { canRender3D } from '../lib/capabilities';
 import { exportCardPng, exportCardBlob } from '../lib/exportPng';
 import { computeScale, canShareFiles, isAbortError } from '../lib/shareLayout';
-import { handSetBadges } from '../data/curation';
+import { handSetBadges, accredibleBadges } from '../data/curation';
 import badgesData from '../data/generated/badges.json';
 
 // three/r3f live only in this lazy chunk; SceneGuard never renders it on the server.
@@ -354,7 +354,9 @@ function SharePanel({ groups, noun, slug }) {
   );
 }
 
-export default function BadgeWall({ badges = badgesData, extraBadges = handSetBadges }) {
+const EXTRA_BADGES = [...handSetBadges, ...accredibleBadges];
+
+export default function BadgeWall({ badges = badgesData, extraBadges = EXTRA_BADGES }) {
   const ref = useRef(null);
   const isInView = useInView(ref, { once: true, margin: '-100px' });
   // Mount the featured 3D medallions (and fetch the three chunk) only once the

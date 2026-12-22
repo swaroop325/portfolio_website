@@ -4,7 +4,7 @@
     "url": "https://dev.to/aws-builders/building-an-intelligent-assistant-my-architects-view-of-amazon-bedrock-agentcore-5h8h",
     "date": "2026-11-18T07:39:57.000Z",
     "source": "devto",
-    "image": "https://media2.dev.to/dynamic/image/width=1000,height=420,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2F5jt35mxicnd9jbij5ql1.jpg",
+    "image": "https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fzji9r70d1i6fcf3ev17u.png",
     "excerpt": "Have you ever gone shopping for a dress for a special occasion? You walk into a shop, explore..."
   },
   {
@@ -13,7 +13,7 @@
     "date": "2026-11-17T09:17:34.000Z",
     "source": "medium",
     "image": null,
-    "excerpt": "When the right people, tools and experience come together, transformation moves faster Imagine building a house. You have the architect, the builders, the electricians and all the materials. Everyone…"
+    "excerpt": "When the right people, tools and experience come together, transformation moves faster I am picking up an analogy of building a house. Then walk you through the process putting in the details of what…"
   },
   {
     "source": "builder",
@@ -21,7 +21,7 @@
     "url": "https://builder.aws.com/content/3Jp5SqD5F4i2uDUPAEuoCSYrmUu/from-migration-to-modernization-my-aws-transform-workshop-takeaways",
     "date": "2026-09-25T15:06:36.097Z",
     "excerpt": "Migration gets you to AWS, but it doesn't have to be the finish line. Here’s what I learned about turning a migration journey into an opportunity to modernize.",
-    "image": "https://builder.aws.com/og-images/3Jp5SqD5F4i2uDUPAEuoCSYrmUu/en.jpg?d=eyJhdXRob3IiOiJTd2Fyb29wIEFuYW5kIiwiaGFuZGxlIjoic3dhcm9vcDMyNSIsImF2YXRhciI6Imh0dHBzOi8vYXZhdGFycy5idWlsZGVycHJvZmlsZS5hd3MuZGV2LzNNTU84bjg5bE9RYWcwV2lYRHJJN1B1MzdzTy53ZWJwIiwiaGVybyI6Imh0dHBzOi8vcHJvZC1hc3NldHMuY29zbWljLmF3cy5kZXYvYS8zSnBDajM3T216MmtiZXZ4aEdmYXpuT2RlRWovQ2hhdC53ZWJwIiwibGlrZXMiOiIwIiwiY29tbWVudHMiOiIwIiwibG9jYWxlIjoiZW4ifQ&sig=f4119f1f383f3b92"
+    "image": "https://prod-assets.cosmic.aws.dev/a/3JpCj37Omz2kbevxhGfaznOdeEj/Chat.webp"
   },
   {
     "title": "I Almost Hired an Intern. Then Claude Code Showed Up.",
@@ -32,7 +32,7 @@
     "excerpt": "I’ve been building things for as long as I can remember. Back in college, I was the hackathon kid. The one dragging teammates into weekend competitions, chasing side hustles between lectures, and com…"
   },
   {
-    "title": "I don’t read financial news. So I built a system that reads it for me.",
+    "title": "I Don’t Read Financial News. So I Built a Serverless Gold-Trading Alert System on AWS for $5/Month.",
     "url": "https://medium.com/@swaroop325/i-dont-read-financial-news-so-i-built-a-system-that-reads-it-for-me-d6d4fdc8a1d4",
     "date": "2026-06-06T13:34:57.000Z",
     "source": "medium",
@@ -41,14 +41,14 @@
   },
   {
     "source": "builder",
-    "title": "Configuring Claude Code in VS Code with AWS Bedrock",
+    "title": "Deploying Claude Code on Amazon Bedrock: An Enterprise Security and Configuration Guide",
     "url": "https://builder.aws.com/content/34BNVuMx0MTHNDjr07aVyWu5a4V/configuring-claude-code-in-vs-code-with-aws-bedrock",
     "date": "2026-03-14T14:34:31.284Z",
-    "excerpt": "Configuring Claude Code in VS Code to use AWS Bedrock locally. Uses environment variables for a simple and consistent setup.",
-    "image": "https://builder.aws.com/og-images/34BNVuMx0MTHNDjr07aVyWu5a4V/en.jpg?d=eyJhdXRob3IiOiJTd2Fyb29wIEFuYW5kIiwiaGFuZGxlIjoic3dhcm9vcDMyNSIsImF2YXRhciI6Imh0dHBzOi8vYXZhdGFycy5idWlsZGVycHJvZmlsZS5hd3MuZGV2LzNNTU84bjg5bE9RYWcwV2lYRHJJN1B1MzdzTy53ZWJwIiwiaGVybyI6Imh0dHBzOi8vcHJvZC1hc3NldHMuY29zbWljLmF3cy5kZXYvYS8zQXdLc3p1c2l3b0tqTHJVRTliY1lXeGNvME8vaGZfMjAud2VicCIsImxpa2VzIjoiNCIsImNvbW1lbnRzIjoiMiIsImxvY2FsZSI6ImVuIn0&sig=002f28c4e37d253c"
+    "excerpt": "Configuring Claude Code in VS Code to use Amazon Bedrock locally. Uses environment variables for a simple and consistent setup. Also talks about additional configurations and common mistakes or errors faced during config",
+    "image": "https://prod-assets.cosmic.aws.dev/a/3AwKszusiwoKjLrUE9bcYWxco0O/hf_20.webp"
   },
   {
-    "title": "Why I Started Using AWS Lightsail for My Side Projects",
+    "title": "Why I Started Using Amazon Lightsail for My Side Projects",
     "url": "https://medium.com/@swaroop325/why-i-started-using-aws-lightsail-for-my-side-projects-649baaee1815",
     "date": "2026-03-04T07:06:40.000Z",
     "source": "medium",

@@ -1,5 +1,95 @@
 [
   {
+    "id": "b5d86288-c6b2-4e51-b41b-dab0ee770b28",
+    "name": "AWS Certified AI Business Strategist",
+    "issuer": "Amazon Web Services Training and Certification",
+    "issuedAt": "2026-12-16",
+    "expiresAt": "2029-12-16",
+    "image": "/badges/ed8c832e-b100-4ab8-8864-2fddb2e87b04.png",
+    "url": "https://www.credly.com/org/amazon-web-services/badge/aws-certified-ai-business-strategist",
+    "sourceImage": "https://images.credly.com/images/ed8c832e-b100-4ab8-8864-2fddb2e87b04/blob"
+  },
+  {
+    "id": "29f1a787-a860-4f84-885b-561673627dd7",
+    "name": "AWS Certified AI Business Strategist Early Adopter",
+    "issuer": "Amazon Web Services Training and Certification",
+    "issuedAt": "2026-12-16",
+    "expiresAt": null,
+    "image": "/badges/b7716dcd-7fd1-4cb2-bcc8-23685f1bcdd8.png",
+    "url": "https://www.credly.com/org/amazon-web-services/badge/aws-certified-ai-business-strategist-early-adopter",
+    "sourceImage": "https://images.credly.com/images/b7716dcd-7fd1-4cb2-bcc8-23685f1bcdd8/blob"
+  },
+  {
+    "id": "b38ab13d-c4a5-4c37-bb3d-0f1ff4580d49",
+    "name": "AWS Certified CloudOps Engineer – Associate",
+    "issuer": "Amazon Web Services Training and Certification",
+    "issuedAt": "2026-12-16",
+    "expiresAt": "2029-12-16",
+    "image": "/badges/88a6405e-0f26-442a-95ed-f9b9db4c857e.png",
+    "url": "https://www.credly.com/org/amazon-web-services/badge/aws-certified-cloudops-engineer-associate",
+    "sourceImage": "https://images.credly.com/images/88a6405e-0f26-442a-95ed-f9b9db4c857e/blob"
+  },
+  {
+    "id": "4edfd9d4-82f4-4a6e-9686-4c4916384503",
+    "name": "AWS Certified Security – Specialty",
+    "issuer": "Amazon Web Services Training and Certification",
+    "issuedAt": "2026-12-11",
+    "expiresAt": "2029-12-11",
+    "image": "/badges/53acdae5-d69f-4dda-b650-d02ed7a50dd7.png",
+    "url": "https://www.credly.com/org/amazon-web-services/badge/aws-certified-security-specialty",
+    "sourceImage": "https://images.credly.com/images/53acdae5-d69f-4dda-b650-d02ed7a50dd7/image.png"
+  },
+  {
+    "id": "b77399f1-d225-42d1-b1cb-97f0c17ca593",
+    "name": "AWS Partner: Forward Deployed Engineer (FDE) - Advanced",
+    "issuer": "Amazon Web Services Training and Certification",
+    "issuedAt": "2026-12-04",
+    "expiresAt": "2027-12-04",
+    "image": "/badges/4dc294f5-c8b8-4ff6-b853-0e6134f5e7ee.png",
+    "url": "https://www.credly.com/org/amazon-web-services/badge/aws-partner-forward-deployed-engineer-fde-advanced.1",
+    "sourceImage": "https://images.credly.com/images/4dc294f5-c8b8-4ff6-b853-0e6134f5e7ee/blob"
+  },
+  {
+    "id": "2b590757-3bff-491c-a5e7-c1cca669d549",
+    "name": "AWS Partner: Agentic AI Technical Learning Plan Assessment - Training Badge",
+    "issuer": "Amazon Web Services Training and Certification",
+    "issuedAt": "2026-12-03",
+    "expiresAt": null,
+    "image": "/badges/88bc39e8-87f2-4e4b-8013-624d29e00e78.png",
+    "url": "https://www.credly.com/org/amazon-web-services/badge/aws-partner-agentic-ai-technical-learning-plan-asse",
+    "sourceImage": "https://images.credly.com/images/88bc39e8-87f2-4e4b-8013-624d29e00e78/blob"
+  },
+  {
+    "id": "2e2c9988-4376-4b6c-984f-a297fc75401d",
+    "name": "AWS MLOps Demonstrated",
+    "issuer": "Amazon Web Services Training and Certification",
+    "issuedAt": "2026-12-01",
+    "expiresAt": "2027-12-01",
+    "image": "/badges/60d4b86c-cbec-4d31-aeb1-5e86864305a1.png",
+    "url": "https://www.credly.com/org/amazon-web-services/badge/aws-mlops-demonstrated",
+    "sourceImage": "https://images.credly.com/images/60d4b86c-cbec-4d31-aeb1-5e86864305a1/blob"
+  },
+  {
+    "id": "14d324e2-bebe-44af-a396-0c1cff641408",
+    "name": "KCSA: Kubernetes and Cloud Native Security Associate",
+    "issuer": "The Linux Foundation",
+    "issuedAt": "2026-11-28",
+    "expiresAt": "2028-11-27",
+    "image": "/badges/67dd8a95-8876-4051-9cb9-3d97c204f85a.png",
+    "url": "https://www.credly.com/org/the-linux-foundation/badge/kcsa-kubernetes-and-cloud-native-security-associate",
+    "sourceImage": "https://images.credly.com/images/67dd8a95-8876-4051-9cb9-3d97c204f85a/image.png"
+  },
+  {
+    "id": "abf5fd98-a08d-4670-9b33-d676e331e30a",
+    "name": "AWS Certified Generative AI Developer - Professional",
+    "issuer": "Amazon Web Services Training and Certification",
+    "issuedAt": "2026-11-27",
+    "expiresAt": "2029-11-27",
+    "image": "/badges/52c6e5ac-9516-4944-a4df-e31b23c9bbf2.png",
+    "url": "https://www.credly.com/org/amazon-web-services/badge/aws-certified-generative-ai-developer-professional",
+    "sourceImage": "https://images.credly.com/images/52c6e5ac-9516-4944-a4df-e31b23c9bbf2/blob"
+  },
+  {
     "id": "f3e1fa33-9278-4b8f-a691-5e100d32a001",
     "name": "AWS Partner: Forward Deployed Engineer (FDE) - Validated",
     "issuer": "Amazon Web Services Training and Certification",
@@ -170,11 +260,11 @@
     "sourceImage": "https://images.credly.com/images/7cf036b0-c609-4378-a7be-9969e1dea7ab/blob"
   },
   {
-    "id": "2fc82916-43eb-4d37-877c-e262df830d3c",
+    "id": "43e08998-a110-4efa-aa12-fe89da623c0a",
     "name": "AWS Certified AI Practitioner",
     "issuer": "Amazon Web Services Training and Certification",
     "issuedAt": "2024-12-14",
-    "expiresAt": "2027-12-14",
+    "expiresAt": "2029-11-27",
     "image": "/badges/4d4693bb-530e-4bca-9327-de07f3aa2348.png",
     "url": "https://www.credly.com/org/amazon-web-services/badge/aws-certified-ai-practitioner",
     "sourceImage": "https://images.credly.com/images/4d4693bb-530e-4bca-9327-de07f3aa2348/image.png"
@@ -210,11 +300,11 @@
     "sourceImage": "https://images.credly.com/images/b9feab85-1a43-4f6c-99a5-631b88d5461b/image.png"
   },
   {
-    "id": "629fda75-c651-4789-a341-16de3991f634",
+    "id": "82cab932-42cb-4b20-8cc3-f2dfd4385a0b",
     "name": "AWS Certified Cloud Practitioner",
     "issuer": "Amazon Web Services Training and Certification",
     "issuedAt": "2023-01-21",
-    "expiresAt": "2029-05-02",
+    "expiresAt": "2029-12-16",
     "image": "/badges/00634f82-b07f-4bbd-a6bb-53de397fc3a6.png",
     "url": "https://www.credly.com/org/amazon-web-services/badge/aws-certified-cloud-practitioner",
     "sourceImage": "https://images.credly.com/images/00634f82-b07f-4bbd-a6bb-53de397fc3a6/image.png"

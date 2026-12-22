@@ -2,7 +2,16 @@
 const isCredly = (b) => /credly\.com/.test(b.url || '');
 
 // Footer label of the share card. `badges` is a flat list.
-function sourceLabel(badges) {
+function sourceLabel(all) {
+  const acc = all.filter((b) => b.source === 'accredible');
+  const badges = all.filter((b) => b.source !== 'accredible');
+  const base = baseLabel(badges);
+  if (acc.length === 0) return base;
+  if (badges.length === 0) return 'Verified on Accredible';
+  return base === 'Verified on Credly' ? 'Credly + Accredible' : `${base} + Accredible`;
+}
+
+function baseLabel(badges) {
   const off = badges.filter((b) => !isCredly(b));
   if (off.length === 0) return 'Verified on Credly';
   const programmes = off.every((b) => /Community Builder|New Voices/i.test(b.name));

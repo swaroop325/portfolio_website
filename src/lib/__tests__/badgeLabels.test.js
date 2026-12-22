@@ -11,3 +11,10 @@ test('Credly + two programme badges', () => assert.strictEqual(sourceLabel([cred
 test('only hand-set badges', () => assert.strictEqual(sourceLabel(handSetBadges), 'AWS programme badges'));
 test('unknown off-Credly badges are counted, not named', () =>
   assert.strictEqual(sourceLabel([cred, { name: 'Y', url: 'https://example.com' }]), '1 on Credly + 1 more'));
+
+test('Accredible credentials are named in the footer', () => {
+  const acc = { name: 'Automation Pro I', url: 'https://credentials.workato.com/x', source: 'accredible' };
+  assert.strictEqual(sourceLabel([cred, acc]), 'Credly + Accredible');
+  assert.strictEqual(sourceLabel([acc]), 'Verified on Accredible');
+  assert.strictEqual(sourceLabel([cred, communityBuilderBadge, acc]), 'Credly + AWS Community Builder + Accredible');
+});
