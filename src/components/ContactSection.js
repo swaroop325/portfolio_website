@@ -13,6 +13,8 @@ const LINKS = [
   { name: 'Medium', handle: '@swaroop325', url: 'https://medium.com/@swaroop325', mark: 'M', color: '#f4f7fb', note: 'Long-form writing' },
   { name: 'dev.to', handle: 'swaroop325', url: 'https://dev.to/swaroop325', mark: 'DEV', color: '#c9d1ff', note: 'Hands-on posts' },
   { name: 'Credly', handle: 'swaroop-a-s', url: 'https://www.credly.com/users/swaroop-a-s.02bfb71a', mark: 'cr', color: '#ff6b00', note: 'Verified credentials' },
+  { name: 'Accredible', handle: 'swaroopanand', url: 'https://oaipartnernetwork.credential.net/profile/swaroopanand/wallet', mark: 'ac', color: '#3b82f6', note: 'Partner credentials wallet' },
+  { name: 'Instagram', handle: '@swaroop325', url: 'https://www.instagram.com/swaroop325/', mark: 'ig', color: '#ff5fa2', note: 'Life beyond the code' },
   { name: 'Builder Center', handle: '@swaroop325', url: 'https://builder.aws.com/community/@swaroop325', mark: 'aws', color: '#ff9900', note: 'AWS Community Builder (DevTools)' },
 ]
 const VCARD = buildVCard({
@@ -20,7 +22,6 @@ const VCARD = buildVCard({
   title: 'AI/ML Architect',
   org: 'Ingram Micro',
   email: contact.email,
-  phone: contact.phone,
   url: [WEBSITE, LINKS[0].url, LINKS[1].url],
 })
 
@@ -35,7 +36,6 @@ const CSS = `
 .ct-kicker i { width: 8px; height: 8px; border-radius: 50%; background: var(--accent-b); box-shadow: 0 0 10px var(--accent-b); }
 .ct-big { display: block; font: 700 clamp(1.15rem, 3.6vw, 1.9rem)/1.2 var(--font-display); letter-spacing: -.02em; color: var(--fg);
   overflow-wrap: anywhere; margin: 0 0 1.2rem; user-select: all; -webkit-user-select: all; }
-.ct-mid { display: block; font: 600 1.1rem var(--font-mono); color: var(--fg); margin: 0 0 1rem; overflow-wrap: anywhere; user-select: all; -webkit-user-select: all; }
 .ct-row { display: flex; flex-wrap: wrap; gap: .6rem; position: relative; z-index: 1; }
 .ct-btn { display: inline-flex; align-items: center; justify-content: center; gap: .5rem; min-height: 46px; padding: 0 1.15rem; border-radius: 12px;
   font: 600 .92rem var(--font-display); text-decoration: none; cursor: pointer; border: 1px solid rgba(0,212,255,.45); color: var(--fg);
@@ -97,7 +97,6 @@ const CHECK = 'M20 6 9 17l-5-5'
 const MAIL = ['M4 5h16v14H4z', 'm4 7 8 6 8-6']
 const DOWNLOAD = ['M12 4v11', 'm7 10 5 5 5-5', 'M5 20h14']
 const QR = ['M4 4h6v6H4z', 'M14 4h6v6h-6z', 'M4 14h6v6H4z', 'M14 14h2v2h-2zM18 18h2v2h-2zM14 18h2v2h-2zM18 14h2v2h-2z']
-const PHONE = 'M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z'
 const OUT = 'M7 17 17 7M8 7h9v9'
 const GH =
   'M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.1.79-.25.79-.56v-2c-3.2.7-3.87-1.37-3.87-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.42-2.69 5.39-5.25 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z'
@@ -197,7 +196,6 @@ function CopyButton({ targetRef, text, label, onResult }) {
 const ContactSection = ({ onOpenShareModal }) => {
   const ref = useRef(null)
   const emailRef = useRef(null)
-  const phoneRef = useRef(null)
   const isInView = useInView(ref, { once: true, margin: '-100px' })
   const [emailMsg, showEmailMsg] = useStatus()
   const [cardMsg, showCardMsg] = useStatus()
@@ -272,21 +270,6 @@ const ContactSection = ({ onOpenShareModal }) => {
 
             <div className="ct-side">
               <motion.div className="ct-card" {...rise(2)}>
-                <p className="ct-kicker">Phone · Singapore</p>
-                <span className="ct-mid" ref={phoneRef}>{contact.phone}</span>
-                <div className="ct-row">
-                  <Magnetic as="a" className="ct-btn" href={`tel:${contact.phone.replace(/[^+\d]/g, '')}`}>
-                    <Icon d={PHONE} />
-                    Call
-                  </Magnetic>
-                  <Magnetic className="ct-btn" type="button" aria-label="Copy phone number"
-                    onClick={async () => copyResult(showCardMsg, 'Phone number')(await copyFrom(phoneRef.current, contact.phone))}>
-                    <Icon d={COPY} />
-                    Copy
-                  </Magnetic>
-                </div>
-              </motion.div>
-              <motion.div className="ct-card" {...rise(3)}>
                 <p className="ct-kicker">Save or share</p>
                 <div className="ct-row">
                   <Magnetic className="ct-btn is-primary" type="button" onClick={downloadVCard}>
@@ -309,7 +292,7 @@ const ContactSection = ({ onOpenShareModal }) => {
 
           <ul className="ct-links" aria-label="Profiles">
             {LINKS.map((l, i) => (
-              <motion.li key={l.name} {...rise(4 + i)}>
+              <motion.li key={l.name} {...rise(3 + i)}>
                 <a className="ct-link" href={l.url} target="_blank" rel="noopener noreferrer" style={{ '--c': l.color }}>
                   <span className="ct-mark" aria-hidden="true">
                     {l.mark === 'gh' ? <Icon d={GH} fill /> : l.mark}

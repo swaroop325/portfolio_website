@@ -11,7 +11,6 @@ const QRCodeGenerator = ({ contactData, type = 'vcard' }) => {
     return `BEGIN:VCARD
 VERSION:3.0
 FN:${contactData.name}
-TEL:${contactData.phone}
 EMAIL:${contactData.email}
 URL:https://${contactData.website}
 URL:https://github.com/${contactData.github}

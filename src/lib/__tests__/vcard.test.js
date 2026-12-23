@@ -6,7 +6,6 @@ const base = {
   name: 'Swaroop A.S.',
   title: 'AI/ML Architect',
   email: 'me@example.com',
-  phone: '+65-84116034',
   url: 'https://example.com',
   org: 'Ingram Micro',
 };
@@ -22,7 +21,6 @@ test('is a vCard 3.0 that begins BEGIN:VCARD and ends END:VCARD', () => {
   assert.ok(lines.includes('ORG:Ingram Micro'));
   assert.ok(lines.includes('TITLE:AI/ML Architect'));
   assert.ok(lines.includes('EMAIL;TYPE=INTERNET:me@example.com'));
-  assert.ok(lines.includes('TEL;TYPE=CELL:+65-84116034'));
   assert.ok(lines.includes('URL:https://example.com'));
 });
 

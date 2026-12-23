@@ -35,7 +35,6 @@ const SharingModal = ({ isOpen, onClose, contactData }) => {
     return `BEGIN:VCARD
 VERSION:3.0
 FN:${contactData.name}
-TEL:${contactData.phone}
 EMAIL:${contactData.email}
 URL:https://${contactData.website}
 URL:https://github.com/${contactData.github}

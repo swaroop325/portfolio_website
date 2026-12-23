@@ -52,7 +52,6 @@ const IndexPage = () => {
 
   const contactData = {
     name: 'Swaroop A.S.',
-    phone: contact.phone,
     email: contact.email,
     website: contact.website,
     github: contact.github,

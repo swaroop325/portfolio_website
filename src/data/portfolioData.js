@@ -243,7 +243,6 @@ export const education = {
 }
 
 export const contact = {
-  phone: '+65-84116034',
   email: 'swaroopanand325@gmail.com',
   website: 'swaroop325.web.app/',
   github: 'swaroop325',
