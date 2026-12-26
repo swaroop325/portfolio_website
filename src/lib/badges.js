@@ -25,6 +25,9 @@ function classify(b) {
   return 'Other';
 }
 
+// Specialty shares a group with Professional but always lists after it.
+const rank = (b) => (/Specialty/.test(b.name || '') ? 1 : 0);
+
 function groupBadges(badges, now = new Date()) {
   const t = now.getTime();
   const live = badges.filter((b) => !b.expiresAt || new Date(b.expiresAt).getTime() > t);
@@ -33,7 +36,7 @@ function groupBadges(badges, now = new Date()) {
   return GROUP_TITLES
     .map((title) => ({
       title,
-      badges: buckets.get(title).slice().sort((a, b) => new Date(b.issuedAt) - new Date(a.issuedAt)),
+      badges: buckets.get(title).slice().sort((a, b) => rank(a) - rank(b) || new Date(b.issuedAt) - new Date(a.issuedAt)),
     }))
     .filter((g) => g.badges.length > 0);
 }

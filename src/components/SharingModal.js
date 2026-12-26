@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import QRCodeGenerator from './QRCodeGenerator';
+import ProfileImage from '../images/profile.png';
 import '../assets/css/SharingModal.css';
 
 const SharingModal = ({ isOpen, onClose, contactData }) => {
@@ -166,6 +167,14 @@ END:VCARD`;
             </div>
 
             <div className="modal-content">
+              <div className="modal-profile">
+                <img src={ProfileImage} alt={contactData.name} width="72" height="72" />
+                <div>
+                  <strong>{contactData.name}</strong>
+                  <span>AI/ML Architect @ Ingram Micro</span>
+                </div>
+              </div>
+
               <div className="qr-type-selector">
                 {qrOptions.map((option) => (
                   <button

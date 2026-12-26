@@ -113,6 +113,35 @@
   padding: 2rem;
 }
 
+.modal-profile {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.modal-profile img {
+  width: 72px;
+  height: 72px;
+  flex-shrink: 0;
+  margin: 0;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid #00d4ff;
+}
+
+.modal-profile strong {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  color: white;
+}
+
+.modal-profile span {
+  font-size: 0.9rem;
+  color: rgba(255, 255, 255, 0.7);
+}
+
 .qr-type-selector {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));

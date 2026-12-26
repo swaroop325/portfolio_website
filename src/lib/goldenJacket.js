@@ -56,7 +56,7 @@ const HEX_W = 0.844;
 const HEX_H = 0.974;
 
 // Row lengths that make a compact shape for n badges; otherwise rows of 4 and 3.
-const SHAPES = { 10: [3, 4, 3], 11: [4, 3, 4], 12: [3, 4, 5], 13: [3, 4, 3, 2, 1] };
+const SHAPES = { 10: [3, 4, 3], 11: [4, 3, 4], 12: [3, 4, 5], 13: [4, 5, 4] };
 
 /** Splits a flat list (highest tier first) into honeycomb rows. */
 function honeycombRows(list) {
@@ -102,13 +102,21 @@ function buildJacket(badges, now = new Date()) {
   badges.forEach((b) => {
     if (!b.expiresAt || new Date(b.expiresAt).getTime() > t) live.set(key(b.name), b);
   });
+  // Not certifications (no slot, not counted), but shown on the share card.
+  const newest = (re) => [...live.values()]
+    .filter((b) => re.test(b.name.trim()))
+    .sort((a, b) => new Date(b.issuedAt) - new Date(a.issuedAt));
+  const earlyAdopters = newest(/^AWS Certified .+ Early Adopter$/i);
+  // Advanced outranks Validated, whatever the dates.
+  const fde = newest(/Forward Deployed Engineer/i).sort((a, b) => /Advanced/i.test(b.name) - /Advanced/i.test(a.name));
+  const microcredentials = newest(/^AWS .+ Demonstrated$/i);
   const tiers = TIERS.map((tier) => ({
     title: tier.title,
     slots: tier.certs.map((c) => ({ ...c, badge: live.get(key(c.name)) || null })),
   }));
   const slots = tiers.flatMap((tier) => tier.slots.map((s) => ({ ...s, tier: tier.title })));
   const rows = HONEYCOMB.map((names) => names.map((n) => slots.find((s) => s.name === n)));
-  return { tiers, rows, total: slots.length, earned: slots.filter((s) => s.badge).length };
+  return { tiers, rows, earlyAdopters, fde, microcredentials, total: slots.length, earned: slots.filter((s) => s.badge).length };
 }
 
 module.exports = { buildJacket, honeycombRows, honeycombLayout };

@@ -9,9 +9,35 @@ const FONT = "-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica 
 const GOLD = '#e8b84a';
 // w, h: the box the honeycomb is fitted into.
 const LAYOUT = {
-  wide: { pad: 48, w: 760, h: 547 },
-  square: { pad: 60, w: 960, h: 740 },
+  wide: { pad: 48, w: 760, h: 368, extra: 58, groupGap: 24 },
+  square: { pad: 60, w: 960, h: 520, extra: 72, groupGap: 28 },
 };
+
+const img = (b, size, style) => (
+  <img key={b.id} src={b.image} alt={b.name} width={size} height={size} loading="eager" decoding="sync" crossOrigin="anonymous"
+    style={{ width: size, height: size, display: 'block', objectFit: 'contain', ...style }} />
+);
+
+// FDE and microcredential badges: labelled strips under the certifications.
+// Microcredentials wrap onto two lines, so each badge stays readable.
+function Extras({ jacket, l }) {
+  const groups = [
+    { title: 'Forward Deployed Engineer', badges: jacket.fde, columns: jacket.fde.length },
+    { title: 'Microcredentials', badges: jacket.microcredentials, columns: Math.ceil(jacket.microcredentials.length / 2) },
+  ].filter((g) => g.badges.length);
+  return (
+    <div style={{ display: 'flex', justifyContent: 'center', alignItems: 'flex-start', gap: l.groupGap }}>
+      {groups.map((g) => (
+        <div key={g.title} style={{ textAlign: 'center' }}>
+          <div style={{ fontSize: 15, fontWeight: 700, color: GOLD, marginBottom: 8, whiteSpace: 'nowrap' }}>{g.title}</div>
+          <div style={{ display: 'grid', gridTemplateColumns: `repeat(${g.columns}, ${l.extra}px)`, gap: 6, justifyContent: 'center' }}>
+            {g.badges.map((b) => img(b, l.extra))}
+          </div>
+        </div>
+      ))}
+    </div>
+  );
+}
 
 function Honeycomb({ badges, l }) {
   const rows = honeycombRows(badges);
@@ -21,10 +47,7 @@ function Honeycomb({ badges, l }) {
     <div style={{ position: 'relative', width: width * size, height: height * size, flex: '0 0 auto' }}>
       {cells.map((c) => {
         const b = rows[c.row][c.col];
-        return (
-          <img key={b.id} src={b.image} alt={b.name} width={size} height={size} loading="eager" decoding="sync" crossOrigin="anonymous"
-            style={{ position: 'absolute', left: c.x * size, top: c.y * size, width: size, height: size, display: 'block' }} />
-        );
+        return img(b, size, { position: 'absolute', left: c.x * size, top: c.y * size });
       })}
     </div>
   );
@@ -34,7 +57,8 @@ const CertShareCard = forwardRef(function CertShareCard({ size = 'wide', jacket 
   const { width, height } = CARD_SIZES[size];
   const l = LAYOUT[size];
   const square = size === 'square';
-  const badges = jacket.tiers.flatMap((t) => t.slots).filter((s) => s.badge).map((s) => s.badge);
+  const badges = jacket.tiers.flatMap((t) => t.slots).filter((s) => s.badge).map((s) => s.badge)
+    .concat(jacket.earlyAdopters); // last, so their ribbons hang from the bottom row
   const count = (
     <div style={square ? { textAlign: 'right' } : { marginTop: 44 }}>
       <div style={{ fontSize: square ? 96 : 112, fontWeight: 800, lineHeight: 0.95, color: GOLD }}>{jacket.earned}</div>
@@ -63,6 +87,7 @@ const CertShareCard = forwardRef(function CertShareCard({ size = 'wide', jacket 
           <div style={{ alignSelf: 'center' }}>
             <Honeycomb badges={badges} l={l} />
           </div>
+          <Extras jacket={jacket} l={l} />
           {site}
         </>
       ) : (
@@ -72,7 +97,10 @@ const CertShareCard = forwardRef(function CertShareCard({ size = 'wide', jacket 
             {count}
             <div style={{ marginTop: 'auto' }}>{site}</div>
           </div>
-          <Honeycomb badges={badges} l={l} />
+          <div style={{ width: l.w, display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 20 }}>
+            <Honeycomb badges={badges} l={l} />
+            <Extras jacket={jacket} l={l} />
+          </div>
         </>
       )}
     </div>
