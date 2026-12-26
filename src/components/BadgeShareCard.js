@@ -19,6 +19,7 @@ export const GROUP_ACCENTS = {
 export const accentFor = (title) => GROUP_ACCENTS[title] || '#00d4ff';
 
 import { sourceLabel as sourceLabelOf } from '../lib/badgeLabels';
+import ProfileImage from '../images/profile.png';
 
 const SITE = 'swaroop325.web.app';
 const FONT = "-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif";
@@ -205,6 +206,11 @@ const AccentBar = () => (
   <div style={{ position: 'absolute', left: 0, top: 0, right: 0, height: 6, background: 'linear-gradient(90deg, #00d4ff, #00ff88)' }} />
 );
 
+export const Avatar = ({ size }) => (
+  <img src={ProfileImage} alt="Swaroop A.S" width={size} height={size} loading="eager" decoding="sync"
+    style={{ width: size, height: size, margin: 0, display: 'block', flex: '0 0 auto', borderRadius: '50%', objectFit: 'cover', objectPosition: 'top', border: '3px solid #00d4ff', boxSizing: 'border-box' }} />
+);
+
 const BadgeShareCard = forwardRef(function BadgeShareCard({ size = 'wide', groups, noun = 'credentials' }, ref) {
   const { width, height } = CARD_SIZES[size] || CARD_SIZES.wide;
   const count = total(groups);
@@ -215,10 +221,13 @@ const BadgeShareCard = forwardRef(function BadgeShareCard({ size = 'wide', group
       <div ref={ref} style={{ ...shell(width, height), padding: pad, display: 'flex', flexDirection: 'column' }}>
         <AccentBar />
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-end' }}>
-          <div>
-            <Eyebrow size={20} />
-            <div style={{ fontSize: 52, fontWeight: 800, marginTop: 14, lineHeight: 1.05 }}>Swaroop A.S</div>
-            <div style={{ fontSize: 30, fontWeight: 500, color: '#b9c4d4', marginTop: 8 }}>AI/ML Architect</div>
+          <div style={{ display: 'flex', alignItems: 'center', gap: 24 }}>
+            <Avatar size={140} />
+            <div>
+              <Eyebrow size={20} />
+              <div style={{ fontSize: 52, fontWeight: 800, marginTop: 14, lineHeight: 1.05 }}>Swaroop A.S</div>
+              <div style={{ fontSize: 30, fontWeight: 500, color: '#b9c4d4', marginTop: 8 }}>AI/ML Architect</div>
+            </div>
           </div>
           <div style={{ textAlign: 'right' }}>
             <div style={{ fontSize: 112, fontWeight: 900, lineHeight: 0.9, color: '#00ff88' }}>{count}</div>
@@ -243,8 +252,13 @@ const BadgeShareCard = forwardRef(function BadgeShareCard({ size = 'wide', group
       <AccentBar />
       <div style={{ width: left, display: 'flex', flexDirection: 'column', flex: '0 0 auto' }}>
         <Eyebrow size={16} />
-        <div style={{ fontSize: 40, fontWeight: 800, marginTop: 14, lineHeight: 1.1 }}>Swaroop A.S</div>
-        <div style={{ fontSize: 24, fontWeight: 500, color: '#b9c4d4', marginTop: 6 }}>AI/ML Architect</div>
+        <div style={{ display: 'flex', alignItems: 'center', gap: 16, marginTop: 16 }}>
+          <Avatar size={92} />
+          <div>
+            <div style={{ fontSize: 36, fontWeight: 800, lineHeight: 1.1 }}>Swaroop A.S</div>
+            <div style={{ fontSize: 22, fontWeight: 500, color: '#b9c4d4', marginTop: 6 }}>AI/ML Architect</div>
+          </div>
+        </div>
         <div style={{ display: 'flex', alignItems: 'baseline', gap: 12, marginTop: 28 }}>
           <span style={{ fontSize: 88, fontWeight: 900, lineHeight: 0.9, color: '#00ff88' }}>{count}</span>
           <span style={{ fontSize: 22, color: '#b9c4d4', lineHeight: 1.15 }}>{noun}</span>

@@ -1,5 +1,5 @@
 import React, { forwardRef } from 'react';
-import { CARD_SIZES } from './BadgeShareCard';
+import { CARD_SIZES, Avatar } from './BadgeShareCard';
 import { honeycombRows, honeycombLayout } from '../lib/goldenJacket';
 
 // Export-ready card with earned AWS certifications only, as a honeycomb
@@ -60,15 +60,18 @@ const CertShareCard = forwardRef(function CertShareCard({ size = 'wide', jacket 
   const badges = jacket.tiers.flatMap((t) => t.slots).filter((s) => s.badge).map((s) => s.badge)
     .concat(jacket.earlyAdopters); // last, so their ribbons hang from the bottom row
   const count = (
-    <div style={square ? { textAlign: 'right' } : { marginTop: 44 }}>
+    <div style={square ? { textAlign: 'right' } : { marginTop: 28 }}>
       <div style={{ fontSize: square ? 96 : 112, fontWeight: 800, lineHeight: 0.95, color: GOLD }}>{jacket.earned}</div>
       <div style={{ fontSize: square ? 26 : 28, fontWeight: 600, lineHeight: 1.25, marginTop: 6 }}>AWS certifications</div>
     </div>
   );
   const who = (
-    <div>
+    <div style={square ? { display: 'flex', alignItems: 'center', gap: 24 } : undefined}>
+      <Avatar size={square ? 140 : 150} />
+      <div style={square ? undefined : { marginTop: 18 }}>
       <div style={{ fontSize: square ? 60 : 48, fontWeight: 800, lineHeight: 1.05, letterSpacing: -1 }}>Swaroop A.S</div>
       <div style={{ fontSize: square ? 30 : 24, color: '#b9c4d4', marginTop: 10 }}>AI/ML Architect</div>
+      </div>
     </div>
   );
   const site = <div style={{ fontSize: square ? 24 : 20, color: '#b9c4d4' }}>swaroop325.web.app</div>;
