@@ -1,0 +1,134 @@
+[
+  {
+    "id": "accredible-cae7042b-fce8-4719-880e-b4b0ccaa1ab3",
+    "name": "API Deployment Practitioner",
+    "issuer": "OpenAI Partner Network",
+    "issuedAt": "2026-12-21",
+    "expiresAt": "2027-12-21",
+    "image": "/badges/accredible-cae7042b-fce8-4719-880e-b4b0ccaa1ab3.png",
+    "url": "https://oaipartnernetwork.credential.net/cae7042b-fce8-4719-880e-b4b0ccaa1ab3",
+    "group": "Other",
+    "source": "accredible"
+  },
+  {
+    "id": "accredible-73912595-b381-4d24-acb8-a2dfeaa2c1fc",
+    "name": "OpenAI Foundational Knowledge",
+    "issuer": "OpenAI Partner Network",
+    "issuedAt": "2026-12-07",
+    "expiresAt": "2027-12-07",
+    "image": "/badges/accredible-73912595-b381-4d24-acb8-a2dfeaa2c1fc.png",
+    "url": "https://oaipartnernetwork.credential.net/73912595-b381-4d24-acb8-a2dfeaa2c1fc",
+    "group": "Other",
+    "source": "accredible"
+  },
+  {
+    "id": "accredible-88250954-207b-4a39-9b81-617b8b51a4c1",
+    "name": "Build With AI - OpenAI API Pathway Completion",
+    "issuer": "OpenAI Partner Network",
+    "issuedAt": "2026-12-07",
+    "expiresAt": null,
+    "image": "/badges/accredible-88250954-207b-4a39-9b81-617b8b51a4c1.png",
+    "url": "https://oaipartnernetwork.credential.net/88250954-207b-4a39-9b81-617b8b51a4c1",
+    "group": "Other",
+    "source": "accredible"
+  },
+  {
+    "id": "accredible-f5e87d21-e27b-48b3-a472-3a27a93d980f",
+    "name": "Agents and Workflows",
+    "issuer": "OpenAI Partner Network",
+    "issuedAt": "2026-12-07",
+    "expiresAt": "2027-12-07",
+    "image": "/badges/accredible-f5e87d21-e27b-48b3-a472-3a27a93d980f.png",
+    "url": "https://oaipartnernetwork.credential.net/f5e87d21-e27b-48b3-a472-3a27a93d980f",
+    "group": "Other",
+    "source": "accredible"
+  },
+  {
+    "id": "accredible-a0790225-1dd0-41de-a062-19b4fa1973d3",
+    "name": "Applied AI Foundations",
+    "issuer": "OpenAI Partner Network",
+    "issuedAt": "2026-12-07",
+    "expiresAt": "2027-12-07",
+    "image": "/badges/accredible-a0790225-1dd0-41de-a062-19b4fa1973d3.png",
+    "url": "https://oaipartnernetwork.credential.net/a0790225-1dd0-41de-a062-19b4fa1973d3",
+    "group": "Other",
+    "source": "accredible"
+  },
+  {
+    "id": "accredible-05e62264-8c6b-4163-858f-a0a73a3db6db",
+    "name": "AI Foundations",
+    "issuer": "OpenAI Partner Network",
+    "issuedAt": "2026-12-07",
+    "expiresAt": "2027-12-07",
+    "image": "/badges/accredible-05e62264-8c6b-4163-858f-a0a73a3db6db.png",
+    "url": "https://oaipartnernetwork.credential.net/05e62264-8c6b-4163-858f-a0a73a3db6db",
+    "group": "Other",
+    "source": "accredible"
+  },
+  {
+    "id": "accredible-029e709a-00ef-40a7-9045-0c6ba89fa0f6",
+    "name": "Enterprise Automation with Workato",
+    "issuer": "Workato",
+    "issuedAt": "2025-09-18",
+    "expiresAt": "2027-09-18",
+    "image": "/badges/accredible-029e709a-00ef-40a7-9045-0c6ba89fa0f6.png",
+    "url": "https://credentials.workato.com/029e709a-00ef-40a7-9045-0c6ba89fa0f6",
+    "group": "Other",
+    "source": "accredible"
+  },
+  {
+    "id": "accredible-cf97dea3-55af-407c-a7d4-926d84b7b731",
+    "name": "Automation Pro III",
+    "issuer": "Workato",
+    "issuedAt": "2025-09-15",
+    "expiresAt": "2027-09-15",
+    "image": "/badges/accredible-cf97dea3-55af-407c-a7d4-926d84b7b731.png",
+    "url": "https://credentials.workato.com/cf97dea3-55af-407c-a7d4-926d84b7b731",
+    "group": "Other",
+    "source": "accredible"
+  },
+  {
+    "id": "accredible-19faafaf-e01d-4db8-98ec-9dd6dc22b280",
+    "name": "Workato Foundations Level 1",
+    "issuer": "Workato",
+    "issuedAt": "2025-09-15",
+    "expiresAt": "2027-09-15",
+    "image": "/badges/accredible-19faafaf-e01d-4db8-98ec-9dd6dc22b280.png",
+    "url": "https://credentials.workato.com/19faafaf-e01d-4db8-98ec-9dd6dc22b280",
+    "group": "Other",
+    "source": "accredible"
+  },
+  {
+    "id": "accredible-c8c77c35-ffec-43d8-ad81-0f3b481719a1",
+    "name": "Workato Foundations Level 2",
+    "issuer": "Workato",
+    "issuedAt": "2025-09-15",
+    "expiresAt": "2027-09-15",
+    "image": "/badges/accredible-c8c77c35-ffec-43d8-ad81-0f3b481719a1.png",
+    "url": "https://credentials.workato.com/c8c77c35-ffec-43d8-ad81-0f3b481719a1",
+    "group": "Other",
+    "source": "accredible"
+  },
+  {
+    "id": "accredible-fb3b7100-1e3e-4bae-9877-b8557b4d96d1",
+    "name": "Automation Pro II",
+    "issuer": "Workato",
+    "issuedAt": "2025-09-03",
+    "expiresAt": "2027-09-03",
+    "image": "/badges/accredible-fb3b7100-1e3e-4bae-9877-b8557b4d96d1.png",
+    "url": "https://credentials.workato.com/fb3b7100-1e3e-4bae-9877-b8557b4d96d1",
+    "group": "Other",
+    "source": "accredible"
+  },
+  {
+    "id": "accredible-e3dc51b7-06fa-4ef4-b53a-784d28a9309f",
+    "name": "Automation Pro I",
+    "issuer": "Workato",
+    "issuedAt": "2025-08-25",
+    "expiresAt": "2027-08-25",
+    "image": "/badges/accredible-e3dc51b7-06fa-4ef4-b53a-784d28a9309f.png",
+    "url": "https://credentials.workato.com/e3dc51b7-06fa-4ef4-b53a-784d28a9309f",
+    "group": "Other",
+    "source": "accredible"
+  }
+]
